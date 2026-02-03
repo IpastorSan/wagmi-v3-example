@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wagmi v3 Mint Lab
 
-## Getting Started
+This repo was built to validate the wagmi v3 migration in a realistic, repeatable way. The articles in this series focus on the new v3 hook patterns, so this project keeps a real contract, a focused UI, and the write flow in sync to catch issues early.
 
-First, run the development server:
+At the time of writing, wagmi v3 moved connectors into optional peer dependencies. That change improves dependency control but means many wallet button libraries still target wagmi v2. To avoid blocking the v3 workflow, this project uses a small custom injected-only connect button.
+
+## What is inside
+
+- **Frontend**: [Next.js](https://nextjs.org/) + [shadcn/ui](https://ui.shadcn.com/) for a clean, test-focused UI
+- **Wagmi v3 flow**: write + receipt handling with `useWriteContract` and `useWaitForTransactionReceipt`
+- **Mock contract**: a simple ERC-721 deployed to Base Sepolia
+- **Foundry project**: `experimentalNFT/` for redeploying the contract
+
+## Getting started
+
+Run the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Getting Base Sepolia ETH
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To mint NFTs or deploy contracts, you need testnet ETH on Base Sepolia:
 
-## Learn More
+- [Coinbase Faucet](https://www.coinbase.com/faucets/base-ethereum-sepolia-faucet) - requires Coinbase account
+- [Alchemy Faucet](https://www.alchemy.com/faucets/base-sepolia) - requires Alchemy account
+- [QuickNode Faucet](https://faucet.quicknode.com/base/sepolia) - requires QuickNode account
 
-To learn more about Next.js, take a look at the following resources:
+## Contract setup (Foundry)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The mock contract lives in `experimentalNFT/` and is deployed on Base Sepolia.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Address**: `0xBc4Cb278C294A17b75E0b8AD9d3cc26973C438ba`
+- **Verified**: [View on BaseScan](https://sepolia.basescan.org/address/0xbc4cb278c294a17b75e0b8ad9d3cc26973c438ba)
 
-## Deploy on Vercel
+To redeploy or work with the contract:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+cd experimentalNFT
+make install   # Install dependencies
+make build     # Build the contract
+make deploy    # Deploy to Base Sepolia
+make verify    # Verify on BaseScan
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `experimentalNFT/README.md` for full setup instructions.
+
+## Why a custom connect button
+
+wagmi v3 requires connector SDKs to be installed explicitly. Major wallet UI kits are still updating to the new model, so the project uses a minimal injected-only button built with `useConnect`, `useConnection`, and `useDisconnect` until v3 support stabilizes.
+
+## Relevant code
+
+- UI shell and layout: `app/page.tsx`
+- wagmi setup: `app/Web3Provider.tsx`
+- connect button: `components/ConnectWalletButton.tsx`
+- contract config: `lib/nft-contract.ts`
