@@ -45,3 +45,5 @@ next-env.d.ts
 broadcast/
 cache/
 out/
+
+package-lock.json
