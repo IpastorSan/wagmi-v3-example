@@ -1,6 +1,6 @@
 # Wagmi v3 Mint Lab
 
-This repo was built to validate the wagmi v3 migration in a realistic, repeatable way. The articles in this series focus on the new v3 hook patterns, so this project keeps a real contract, a focused UI, and the write flow in sync to catch issues early.
+This repo was built to validate the wagmi v3 migration in a realistic, repeatable way. The articles in this series ([reading](https://ignaciopastorsanchez.com/blog/how-to-read-from-a-smart-contract-using-wagmi-v3), [writing](https://ignaciopastorsanchez.com/blog/how-to-call-a-smart-contract-using-wagmis-usewritecontract-hook), [events](https://ignaciopastorsanchez.com/blog/how-to-listen-for-and-parse-smart-contract-events-using-wagmi-v3)) focus on the new v3 hook patterns, so this project keeps a real contract, a focused UI, and the write flow in sync to catch issues early.
 
 At the time of writing, wagmi v3 moved connectors into optional peer dependencies. That change improves dependency control but means many wallet button libraries still target wagmi v2. To avoid blocking the v3 workflow, this project uses a small custom injected-only connect button.
 
